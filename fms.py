@@ -17,7 +17,7 @@ gps = get_geolocation()
 
 lat = None
 lon = None
-if gps:
+if gps and "coords"in gps:
     lat = gps["coords"]["latitude"]
     lon = gps["coords"]["longitude"]
     st.success(f"Location: {lat}, {lon}")
