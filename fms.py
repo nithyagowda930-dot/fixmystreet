@@ -1,6 +1,9 @@
 # pip install streamlit-js-eval
 import streamlit as st
 from streamlit_js_eval import get_geolocation
+import requests, base64
+URL="https://sfaaffgelxlotueaqgyq.supabase.co/rest/v1/complaints"
+KEY="sb_publishable_yBmKeYsvItVU2gLFZDeIwQ_UD5YfaGr"
 
 st.title("FixMyStreet")
 
@@ -34,15 +37,16 @@ if st.button("Submit"):
     elif photo is None:
         st.error("Photo is mandatory")
     else:
-        st.session_state.complaints.append([name, issue, address, description, lat, lon, photo])
-        st.success("Complaint Submitted")
-
+        photo.seek(0); p=base64.b64encode(photo.read()).decode()
+        requests.post(URL,headers={"apikey":KEY,"Authorization":"Bearer "+KEY},json={"name":name,"issue":issue,"address":address,"description":description,"lat":lat,"lon":lon,"photo":p})
+        st.success("Complaint Submitted")        
 st.header("All Complaints")
-for c in st.session_state.complaints:
-    st.write("Name:", c[0])
-    st.write("Issue:", c[1])
-    st.write("Address:", c[2])
-    st.write("Description:", c[3])
-    st.write("GPS:", c[4], c[5])
-    st.image(c[6], width=250)
+data=requests.get(URL,headers={"apikey":KEY,"Authorization":"Bearer "+KEY}).json()
+for c in data:
+    st.write("Name:", c["name"])
+    st.write("Issue:", c["issue"])
+    st.write("Address:", c["address"])
+    st.write("Description:", c["description"])
+    st.write("GPS:", c["lat"], c["lon"])
+    st.image(base64.b64decode(c["photo"]), width=250)
     st.write("---")
