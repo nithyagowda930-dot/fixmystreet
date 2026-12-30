@@ -2,7 +2,7 @@
 import streamlit as st
 from streamlit_js_eval import get_geolocation
 import requests, base64
-URL="https://sfaaffgelxlotueaqgyq.supabase.co/rest/v1/complaints"
+URL="https://sfaaffqelxiotueaqgyq.supabase.co/rest/v1/complaints"
 KEY="sb_publishable_yBmKeYsvItVU2gLFZDeIwQ_UD5YfaGr"
 
 st.title("FixMyStreet")
